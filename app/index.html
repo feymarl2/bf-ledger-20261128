@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Black Friday Ledger — checked deals, stamped verdicts</title>
+<meta name="description" content="A broadsheet ledger of Black Friday and Cyber Monday deals, each price checked and stamped New Low, Strong, Routine or Inflated on printed evidence.">
+<link rel="stylesheet" href="ledger.css">
+</head>
+<body>
+<div class="page">
+  <header class="masthead">
+    <p class="kicker">Black Friday &amp; Cyber Monday Edition</p>
+    <h1>The Black Friday Ledger</h1>
+    <p class="dateline" id="dateline">Saturday, 28 November 2026</p>
+    <p class="lede">Every deal below was found and checked by the maker this morning. Each carries a
+    stamped verdict &mdash; New Low, Strong, Routine or Inflated &mdash; scored in the open from the
+    depth of the cut, the credibility of the usual price, and how directly the price was read.</p>
+  </header>
+
+  <section class="stats" aria-label="Ledger statistics">
+    <div class="stat">
+      <span class="stat-value" id="stat-total">26</span>
+      <span class="stat-label">Deals checked</span>
+    </div>
+    <div class="stat">
+      <span class="stat-value" id="stat-median">&mdash;</span>
+      <span class="stat-label">Median discount</span>
+    </div>
+    <div class="stat">
+      <span class="stat-value" id="stat-verdicts" style="font-size:1rem;padding-top:8px">&mdash;</span>
+      <span class="stat-label">Verdict distribution</span>
+    </div>
+  </section>
+  <p class="best-deal" id="best-deal"></p>
+
+  <form class="filters" id="filters" aria-label="Search and filter deals">
+    <div class="search-field">
+      <label for="search">Search</label>
+      <input id="search" type="search" placeholder="Product, store, category&hellip;" autocomplete="off">
+    </div>
+    <div>
+      <label for="filter-category">Category</label>
+      <select id="filter-category"></select>
+    </div>
+    <div>
+      <label for="filter-store">Store</label>
+      <select id="filter-store"></select>
+    </div>
+    <div>
+      <label for="filter-band">Discount</label>
+      <select id="filter-band">
+        <option value="all">Any discount</option>
+        <option value="50-plus">50% or more</option>
+        <option value="30-49">30&ndash;49%</option>
+        <option value="15-29">15&ndash;29%</option>
+        <option value="under-15">Under 15%</option>
+      </select>
+    </div>
+    <div>
+      <label for="filter-verdict">Verdict</label>
+      <select id="filter-verdict">
+        <option value="all">All verdicts</option>
+        <option value="new-low">New Low</option>
+        <option value="strong">Strong</option>
+        <option value="routine">Routine</option>
+        <option value="inflated">Inflated</option>
+      </select>
+    </div>
+    <div>
+      <label for="sort">Sort by</label>
+      <select id="sort">
+        <option value="score">Ledger score</option>
+        <option value="discount">Discount</option>
+        <option value="price-low">Price, low to high</option>
+        <option value="price-high">Price, high to low</option>
+      </select>
+    </div>
+    <button type="button" id="reset-filters">Reset</button>
+  </form>
+  <p class="result-count" id="result-count" role="status"></p>
+
+  <section class="evidence-panel" id="evidence-panel" hidden aria-label="Deal evidence"></section>
+
+  <main class="deal-columns" id="deal-columns" aria-label="Deals"></main>
+
+  <footer class="colophon">
+    <p>How to read a stamp: <strong>New Low</strong> needs a source calling the price the lowest yet;
+    <strong>Strong</strong> scores 62+ of 100; <strong>Routine</strong> is a real but ordinary cut;
+    <strong>Inflated</strong> flags a headline percentage measured against a usual price that does not
+    hold up. Scores print depth (50), usual-price credibility (30), check directness (12) and
+    corroboration (8). Prices move during the sale &mdash; the store link is the final word.</p>
+  </footer>
+</div>
+<script type="module" src="ledger-app.js"></script>
+</body>
+</html>
